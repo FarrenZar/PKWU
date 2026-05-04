@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolling Toast | Perfect French Toast</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fffaf6;
+      --text-main: #4a3b32;
+      --brand-primary: #e07a5f;
+      --brand-secondary: #f4a261;
+      --nav-bg: rgba(255, 250, 246, 0.9);
+      --card-bg: #ffffff;
+      --shadow: 0 10px 30px rgba(224, 122, 95, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* --- Header & Navigation --- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    header h1 {
+      font-weight: 700;
+      color: var(--brand-primary);
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--brand-primary);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--brand-primary);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding: 100px 5% 50px;
+      background: radial-gradient(circle at top right, #ffe8dc, transparent 50%);
+    }
+
+    .hero-text {
+      max-width: 550px;
+    }
+
+    .hero-text h2 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--brand-primary);
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      line-height: 1.8;
+      color: #6d5b51;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      background-color: var(--brand-secondary);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(244, 162, 97, 0.4);
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background-color: var(--brand-primary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(224, 122, 95, 0.4);
+    }
+
+    .hero img {
+      width: 45%;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* --- Menu Section --- */
+    .menu {
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .menu h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--brand-primary);
+    }
+
+    /* Interactive Filters */
+    .filters {
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border: 2px solid var(--brand-secondary);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--brand-secondary);
+      color: white;
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      padding: 20px 0;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 25px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(224, 122, 95, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #6d5b51;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .order-btn {
+      padding: 10px;
+      background-color: #fff;
+      color: var(--brand-primary);
+      border: 2px solid var(--brand-primary);
+      border-radius: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .order-btn:hover {
+      background-color: var(--brand-primary);
+      color: white;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #ffe8dc;
+      color: var(--text-main);
+      margin-top: 50px;
+      border-top: 1px solid rgba(224, 122, 95, 0.2);
+    }
+
+    /* --- Notification Toast (JS) --- */
+    .toast-notification {
+      position: fixed;
+      bottom: -100px;
+      right: 20px;
+      background: var(--brand-primary);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-weight: 600;
+      transition: bottom 0.4s ease-in-out;
+      z-index: 2000;
+    }
+
+    .toast-notification.show {
+      bottom: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 120px;
+      }
+      .hero-text h2 { font-size: 2.5rem; }
+      .hero img { width: 90%; margin-top: 40px; }
+      nav { display: none; /* Can add a hamburger menu later */ }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ROLLING TOAST</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Soft, Sweet,<br>Perfect French Toast</h2>
+      <p>Experience the best homemade french toast with premium ingredients, a melt-in-your-mouth texture, and delightful artisan toppings. We keep the toast rolling!</p>
+      <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+    <img src="https://www.lanascooking.com/wp-content/uploads/2009/03/easy-french-toast-1200-feature-2025.jpg" alt="Delicious French Toast">
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Our Menu</h2>
+    
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+      <button class="filter-btn" onclick="filterMenu('classic')">Classic</button>
+      <button class="filter-btn" onclick="filterMenu('sweet')">Sweet</button>
+    </div>
+
+    <div class="menu-items" id="menuGrid">
+      
+      <div class="card" data-category="classic">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwMC655kk1jRyzoivfxM2TrKgF_zkt1iYqrg&s" alt="Classic Toast">
+        <h3>Classic Toast</h3>
+        <p>Simple, buttery, and dusted with powdered sugar. The original.</p>
+        <button class="order-btn" onclick="addToOrder('Classic Toast')">Add to Order</button>
+      </div>
+
+      <div class="card" data-category="sweet">
+        <img src="https://untoldrecipesbynosheen.com/wp-content/uploads/2020/10/paki-french-toast-featured-1.jpg" alt="Chocolate Toast">
+        <h3>Choco-Cheese Toast</h3>
+        <p>Rich chocolate drizzle over sweet cream cheese. For sweet lovers.</p>
+        <button class="order-btn" onclick="addToOrder('Choco-Cheese Toast')">Add to Order</button>
+      </div>
+
+      <div class="card" data-category="sweet">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRyRfzy4JUOqxh-FfmOiK2LFePCDDtaHLcAg&s" alt="Fruit Toast">
+        <h3>Berry Fresh Toast</h3>
+        <p>Topped with seasonal fresh fruits and a warm honey drizzle.</p>
+        <button class="order-btn" onclick="addToOrder('Berry Fresh Toast')">Add to Order</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2 style="color: var(--brand-primary); margin-bottom: 10px;">Rolling Toast</h2>
+    <p>© 2026 Rolling Toast | Contact us: hello@rollingtoast.com</p>
+  </footer>
+
+  <div id="toastNotification" class="toast-notification">Item added to order!</div>
+
+  <script>
+    // Filtering Logic
+    function filterMenu(category) {
+      // Update active button state
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Filter cards
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Add to Order Notification Logic
+    function addToOrder(itemName) {
+      const toast = document.getElementById('toastNotification');
+      toast.innerText = `🥐 ${itemName} added to your order!`;
+      toast.classList.add('show');
+
+      // Hide after 3 seconds
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
